@@ -1669,9 +1669,6 @@ void uclamp_exit_task(struct task_struct *p)
 {
 	unsigned int clamp_id;
 
-	if (unlikely(!p->sched_class->uclamp_enabled))
-		return;
-
 	for (clamp_id = 0; clamp_id < UCLAMP_CNT; ++clamp_id) {
 		if (!p->uclamp[clamp_id].mapped)
 			continue;
@@ -1685,9 +1682,6 @@ void uclamp_exit_task(struct task_struct *p)
 static void uclamp_fork(struct task_struct *p, bool reset)
 {
 	unsigned int clamp_id;
-
-	if (unlikely(!p->sched_class->uclamp_enabled))
-		return;
 
 	for (clamp_id = 0; clamp_id < UCLAMP_CNT; ++clamp_id) {
 		unsigned int clamp_value = uclamp_none(clamp_id);
