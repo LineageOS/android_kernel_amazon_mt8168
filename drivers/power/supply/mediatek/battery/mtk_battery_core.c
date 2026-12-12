@@ -4697,7 +4697,7 @@ void bmd_ctrl_cmd_from_user(void *nl_data, struct fgd_nl_msg_t *ret_msg)
 	{
 		fg_cmd_check(msg);
 
-		bm_err("%s", &msg->fgd_data[0]);
+		bm_err("%.*s", FGD_NL_MSG_MAX_LEN, &msg->fgd_data[0]);
 	}
 	break;
 
@@ -4706,7 +4706,7 @@ void bmd_ctrl_cmd_from_user(void *nl_data, struct fgd_nl_msg_t *ret_msg)
 		int len;
 		gm.proc_subcmd = msg->fgd_subcmd;
 		gm.proc_subcmd_para1 = msg->fgd_subcmd_para1;
-		len = (int)strlen(&msg->fgd_data[0]);
+		len = (int)strnlen(&msg->fgd_data[0], sizeof(gm.proc_log));
 		bm_err("[fr] FG_DAEMON_CMD_DUMP_LOG %d", len);
 		memset(gm.proc_log, 0, 4096);
 		if (len < 4096) {
